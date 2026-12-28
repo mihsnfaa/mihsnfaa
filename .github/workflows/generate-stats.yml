@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 0 * * *' # every day at UTC midnight
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/generate-stats.yml'
 
 permissions:
   contents: write

@@ -1,26 +1,26 @@
-name: Generate GitHub Stats Image
+name: Generate GitHub Stats
 
 on:
   schedule:
     - cron: '0 0 * * *' # every day at UTC midnight
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  generate:
+  build:
     runs-on: ubuntu-latest
+    name: Generate Profile Summary Cards
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download GitHub stats image
-        run: |
-          mkdir -p assets
-          curl -sSf -o assets/github-stats.png "https://github-readme-stats.vercel.app/api?username=mihsnfaa&theme=radical&show_icons=true&count_private=true"
-
-      - name: Commit generated image
-        uses: EndBug/add-and-commit@v9
+      - name: Generate GitHub Profile Summary Cards
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          author_name: 'github-actions[bot]'
-          author_email: '41898282+github-actions[bot]@users.noreply.github.com'
-          message: 'chore: update generated GitHub stats image'
-          add: 'assets/github-stats.png'
+          USERNAME: ${{ github.repository_owner }}
+          UTC_OFFSET: 7
